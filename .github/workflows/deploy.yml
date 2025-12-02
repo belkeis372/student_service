@@ -28,5 +28,5 @@ jobs:
     - name: Deploy to production
       uses: johnbeynon/render-deploy-action@v0.0.8
       with:
-        service-id: ${{ secrets.srv-d4ngips9c44c738rhmf0 }}
+        service-id: ${{ secrets.srv-d4niku8gjchc73f6cbgg }}
         api-key: ${{ secrets.rnd_dw9mShde6jSef56gaif2uyli1FIS }}
