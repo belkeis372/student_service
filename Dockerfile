@@ -1,13 +1,24 @@
-# Step 1: Build the app using Maven
-FROM maven:3.9.6-eclipse-temurin-17 AS build
-WORKDIR /app
-COPY pom.xml .
-COPY src ./src
-RUN mvn clean package -DskipTests
+# Use an official OpenJDK 17 image as the base
+FROM eclipse-temurin:17-jdk-alpine
 
-# Step 2: Create a lightweight runtime image
-FROM eclipse-temurin:17-jdk
+# Set working directory inside the container
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+
+# Copy Maven wrapper and pom.xml
+COPY mvnw pom.xml ./
+COPY .mvn .mvn
+
+# Copy all source code
+COPY src src
+
+# Give execute permission to Maven wrapper
+RUN chmod +x mvnw
+
+# Build the project
+RUN ./mvnw clean package -DskipTests
+
+# Expose port (must match Spring Boot server.port)
 EXPOSE 8080
-CMD ["java", "-jar", "app.jar"]
+
+# Run the jar file
+CMD ["java", "-jar", "target/student_service-0.0.1-SNAPSHOT.jar"]

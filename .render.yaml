@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: student-service
+    env: java
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -jar target/*.jar
+    envVars:
+      - key: DATABASE_URL
+        value: ${DATABASE_URL}
+      - key: DATABASE_USERNAME
+        value: ${DATABASE_USERNAME}
+      - key: DATABASE_PASSWORD
+        value: ${DATABASE_PASSWORD}
