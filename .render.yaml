@@ -1,13 +1,16 @@
 services:
   - type: web
-    name: student-service
-    env: java
+    name: student-service-java
+    env: docker
+    dockerfilePath: ./Dockerfile
     buildCommand: ./mvnw clean package -DskipTests
     startCommand: java -jar target/*.jar
     envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
       - key: DATABASE_URL
-        value: ${DATABASE_URL}
+        value: jdbc:postgresql://dpg-d4ngonshg0os73cosec0-a:5432/student_db_cqie
       - key: DATABASE_USERNAME
-        value: ${DATABASE_USERNAME}
+        value: student
       - key: DATABASE_PASSWORD
-        value: ${DATABASE_PASSWORD}
+        sync: false  
